@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0221" />
+  <title>danceFun – Tanz wie bei Let's Dance</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ START / HOME ============ -->
+    <section id="screen-home" class="screen active">
+      <header class="app-header">
+        <h1 class="logo">dance<span>Fun</span></h1>
+        <p class="tagline">Tanz mit. Film dich. Hol dir die 10 von der Jury.</p>
+      </header>
+
+      <div class="home-hero">
+        <div class="hero-emoji">💃🕺</div>
+        <p class="hero-text">Wähle einen Song, lerne den Tanz und lass dich von der
+          <strong>Let's&nbsp;Dance</strong>-Jury bewerten!</p>
+      </div>
+
+      <nav class="home-tabs">
+        <button class="tab-btn active" data-filter="all">Alle</button>
+        <button class="tab-btn" data-filter="tiktok">TikTok</button>
+        <button class="tab-btn" data-filter="pop">Charts</button>
+        <button class="tab-btn" data-filter="classic">Klassiker</button>
+      </nav>
+
+      <ul id="song-list" class="song-list"><!-- gefüllt per JS --></ul>
+
+      <footer class="home-footer">
+        <button id="btn-scores" class="ghost-btn">🏆 Meine Bestleistungen</button>
+      </footer>
+    </section>
+
+    <!-- ============ TANZ-DETAIL ============ -->
+    <section id="screen-detail" class="screen">
+      <button class="back-btn" data-target="screen-home">‹ Zurück</button>
+      <div id="detail-content"><!-- gefüllt per JS --></div>
+    </section>
+
+    <!-- ============ TANZEN (Webcam + Prompts) ============ -->
+    <section id="screen-dance" class="screen">
+      <div class="dance-stage">
+        <video id="cam" class="cam" autoplay playsinline muted></video>
+        <div id="cam-fallback" class="cam-fallback hidden">
+          <div class="hero-emoji">📷</div>
+          <p>Keine Kamera? Kein Problem!<br>Du kannst trotzdem mittanzen.</p>
+        </div>
+
+        <div class="dance-hud">
+          <div class="hud-top">
+            <span id="dance-song-title"></span>
+            <span id="dance-timer">0:00</span>
+          </div>
+          <div id="combo" class="combo hidden">Combo x<span id="combo-count">0</span> 🔥</div>
+        </div>
+
+        <div id="move-prompt" class="move-prompt"></div>
+
+        <div class="dance-bottom">
+          <div class="score-bar-wrap">
+            <div id="score-bar" class="score-bar"></div>
+          </div>
+          <button id="btn-tap" class="tap-btn">TAP im Takt!</button>
+        </div>
+
+        <div id="countdown" class="countdown hidden"></div>
+      </div>
+    </section>
+
+    <!-- ============ JURY / ERGEBNIS ============ -->
+    <section id="screen-result" class="screen">
+      <div class="result-wrap">
+        <h2 class="result-title">Die Jury entscheidet…</h2>
+        <div id="jury" class="jury"><!-- gefüllt per JS --></div>
+        <div class="result-total">
+          <span>Gesamt</span>
+          <strong id="result-total">0</strong>
+          <span>/ 30</span>
+        </div>
+        <p id="result-verdict" class="result-verdict"></p>
+        <div class="result-actions">
+          <button id="btn-retry" class="primary-btn">Nochmal tanzen</button>
+          <button class="ghost-btn" data-target="screen-home">Zur Songliste</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
